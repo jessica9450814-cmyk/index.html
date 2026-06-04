@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黃芷婕 — 自我介紹</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@300;400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --cyan:#00f5d4;
+  --blue:#0077ff;
+  --teal:#00c2a8;
+  --dark:#020d1a;
+  --darker:#010810;
+  --card:#061525;
+  --glow-cyan:0 0 20px rgba(0,245,212,0.4);
+  --glow-blue:0 0 20px rgba(0,119,255,0.4);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Noto Sans TC',sans-serif;
+  background:var(--darker);
+  color:#e0f4ff;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── Starfield canvas ── */
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ── Grid overlay ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(0,245,212,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,245,212,0.04) 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+}
+
+/* ── Ambient orbs ── */
+.orb{
+  position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;
+  animation:orbFloat 12s ease-in-out infinite alternate;
+}
+.orb1{width:500px;height:500px;background:rgba(0,119,255,0.12);top:-100px;left:-100px}
+.orb2{width:400px;height:400px;background:rgba(0,245,212,0.1);bottom:-80px;right:-80px;animation-delay:-6s}
+.orb3{width:300px;height:300px;background:rgba(0,194,168,0.08);top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:-3s}
+
+@keyframes orbFloat{
+  from{transform:translateY(0) scale(1)}
+  to{transform:translateY(-40px) scale(1.05)}
+}
+
+/* ── Page layout ── */
+.page{
+  position:relative;z-index:1;
+  max-width:900px;margin:0 auto;
+  padding:3rem 1.5rem 4rem;
+}
+
+/* ── Hero section ── */
+.hero{
+  text-align:center;
+  padding:4rem 2rem 3rem;
+  position:relative;
+}
+
+.hero-ring{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:360px;height:360px;
+  border-radius:50%;
+  border:1px solid rgba(0,245,212,0.15);
+  animation:ringPulse 4s ease-in-out infinite;
+}
+.hero-ring2{
+  width:460px;height:460px;
+  border-color:rgba(0,119,255,0.08);
+  animation-delay:-2s;animation-duration:6s;
+}
+
+@keyframes ringPulse{
+  0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.6}
+  50%{transform:translate(-50%,-50%) scale(1.04);opacity:1}
+}
+
+.avatar-wrap{
+  position:relative;display:inline-block;margin-bottom:1.5rem;
+}
+
+.avatar{
+  width:110px;height:110px;border-radius:50%;
+  background:linear-gradient(135deg,#0f3460,#0077ff);
+  border:2px solid var(--cyan);
+  box-shadow:var(--glow-cyan),inset 0 0 30px rgba(0,245,212,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Serif TC',serif;font-size:2.6rem;font-weight:700;color:#fff;
+  position:relative;z-index:1;
+  animation:avatarGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes avatarGlow{
+  from{box-shadow:0 0 20px rgba(0,245,212,0.4),inset 0 0 30px rgba(0,245,212,0.1)}
+  to{box-shadow:0 0 50px rgba(0,245,212,0.7),0 0 80px rgba(0,119,255,0.3),inset 0 0 40px rgba(0,245,212,0.15)}
+}
+
+.avatar-scan{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  border-radius:50%;overflow:hidden;pointer-events:none;z-index:2;
+}
+.avatar-scan::after{
+  content:'';position:absolute;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  animation:scan 2.5s linear infinite;
+  box-shadow:0 0 10px var(--cyan);
+}
+@keyframes scan{from{top:-2px}to{top:100%}}
+
+.hero-tag{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.75rem;color:var(--cyan);
+  letter-spacing:4px;text-transform:uppercase;
+  margin-bottom:0.8rem;
+  opacity:0;animation:fadeUp 0.8s 0.2s forwards;
+}
+
+.hero-name{
+  font-family:'Noto Serif TC',serif;
+  font-size:3.2rem;font-weight:700;
+  background:linear-gradient(135deg,#fff 30%,var(--cyan) 70%,var(--blue) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:0.5rem;line-height:1.1;
+  opacity:0;animation:fadeUp 0.8s 0.35s forwards;
+}
+
+.hero-sub{
+  font-size:0.9rem;color:rgba(180,220,255,0.7);
+  letter-spacing:2px;
+  opacity:0;animation:fadeUp 0.8s 0.5s forwards;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ── Status bar ── */
+.status-bar{
+  display:flex;align-items:center;justify-content:center;gap:1.5rem;
+  margin:2rem 0 3rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 0.8s 0.65s forwards;
+}
+
+.status-dot{
+  display:flex;align-items:center;gap:8px;
+  font-family:'Share Tech Mono',monospace;font-size:0.78rem;color:rgba(180,220,255,0.6);
+}
+.dot{
+  width:8px;height:8px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 8px var(--cyan);
+  animation:blink 2s ease-in-out infinite;
+}
+.dot.blue{background:var(--blue);box-shadow:0 0 8px var(--blue);animation-delay:-1s}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* ── Section label ── */
+.sec-label{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.7rem;letter-spacing:4px;color:var(--cyan);
+  text-transform:uppercase;margin-bottom:1rem;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-label::before{content:'//';opacity:0.5}
+.sec-label::after{content:'';flex:1;height:0.5px;background:linear-gradient(90deg,rgba(0,245,212,0.4),transparent)}
+
+/* ── Cards grid ── */
+.grid{display:grid;gap:1rem;margin-bottom:1rem}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+
+@media(max-width:640px){
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .hero-name{font-size:2.2rem}
+}
+
+/* ── Glass card ── */
+.gcard{
+  background:rgba(6,21,37,0.7);
+  border:0.5px solid rgba(0,245,212,0.2);
+  border-radius:16px;padding:1.4rem 1.5rem;
+  backdrop-filter:blur(12px);
+  position:relative;overflow:hidden;
+  transition:border-color 0.3s,transform 0.3s,box-shadow 0.3s;
+}
+.gcard::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,245,212,0.03) 0%,transparent 60%);
+  pointer-events:none;
+}
+.gcard:hover{
+  border-color:rgba(0,245,212,0.5);
+  transform:translateY(-4px);
+  box-shadow:0 12px 40px rgba(0,245,212,0.12);
+}
+
+.gcard-accent{border-color:rgba(0,119,255,0.3)}
+.gcard-accent:hover{border-color:rgba(0,119,255,0.6);box-shadow:0 12px 40px rgba(0,119,255,0.15)}
+
+.gcard-title{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.72rem;letter-spacing:2px;
+  color:var(--cyan);text-transform:uppercase;
+  margin-bottom:0.6rem;
+}
+.gcard-title.blue{color:#60aaff}
+
+.gcard-val{
+  font-size:1rem;font-weight:500;color:#e0f4ff;line-height:1.7;
+}
+
+.big-val{font-size:1.8rem;font-weight:700;font-family:'Noto Serif TC',serif}
+
+/* ── About card (wide) ── */
+.about-card{
+  background:rgba(6,21,37,0.7);
+  border:0.5px solid rgba(0,245,212,0.2);
+  border-radius:16px;padding:1.8rem 2rem;
+  backdrop-filter:blur(12px);
+  margin-bottom:1rem;
+  position:relative;overflow:hidden;
+  transition:border-color 0.3s;
+}
+.about-card::after{
+  content:'';
+  position:absolute;top:0;left:0;
+  width:3px;height:100%;
+  background:linear-gradient(180deg,var(--cyan),var(--blue));
+}
+.about-card:hover{border-color:rgba(0,245,212,0.4)}
+
+.about-text{
+  font-size:0.97rem;line-height:2;
+  color:rgba(200,235,255,0.85);
+}
+
+/* ── Tags ── */
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:0.3rem}
+.tag{
+  padding:5px 14px;border-radius:999px;
+  font-size:0.8rem;font-weight:500;
+  border:0.5px solid;cursor:default;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.tag:hover{transform:translateY(-2px)}
+.tag.c{background:rgba(0,245,212,0.1);border-color:rgba(0,245,212,0.35);color:var(--cyan)}
+.tag.b{background:rgba(0,119,255,0.1);border-color:rgba(0,119,255,0.35);color:#60aaff}
+.tag.p{background:rgba(120,80,255,0.1);border-color:rgba(120,80,255,0.35);color:#a78bfa}
+
+/* ── Progress bars ── */
+.skill-row{margin-bottom:0.9rem}
+.skill-head{display:flex;justify-content:space-between;margin-bottom:4px}
+.skill-name{font-size:0.82rem;color:rgba(180,220,255,0.8)}
+.skill-pct{font-family:'Share Tech Mono',monospace;font-size:0.78rem;color:var(--cyan)}
+.bar-bg{height:4px;background:rgba(255,255,255,0.06);border-radius:999px;overflow:hidden}
+.bar-fill{
+  height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--cyan),var(--blue));
+  box-shadow:0 0 8px var(--cyan);
+  transform:scaleX(0);transform-origin:left;
+  animation:barGrow 1.2s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+@keyframes barGrow{to{transform:scaleX(1)}}
+
+/* ── Quote ── */
+.quote-card{
+  background:linear-gradient(135deg,rgba(0,245,212,0.06),rgba(0,119,255,0.06));
+  border:0.5px solid rgba(0,245,212,0.25);
+  border-radius:16px;padding:2rem 2.2rem;
+  margin-top:1rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.quote-card::before{
+  content:'"';
+  font-family:'Noto Serif TC',serif;font-size:6rem;font-weight:700;
+  color:rgba(0,245,212,0.08);line-height:1;
+  position:absolute;top:-10px;left:20px;
+}
+.quote-text{
+  font-family:'Noto Serif TC',serif;font-size:1.05rem;
+  color:rgba(220,245,255,0.9);line-height:2;font-style:italic;
+  position:relative;z-index:1;
+}
+
+/* ── Timeline ── */
+.timeline{padding-left:1.2rem}
+.tl-item{
+  position:relative;padding:0 0 1.2rem 1.5rem;
+  border-left:0.5px solid rgba(0,245,212,0.2);
+}
+.tl-item:last-child{border-left-color:transparent}
+.tl-dot{
+  position:absolute;left:-5px;top:4px;
+  width:9px;height:9px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 8px var(--cyan);
+}
+.tl-year{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.7rem;color:var(--cyan);letter-spacing:2px;margin-bottom:3px;
+}
+.tl-desc{font-size:0.88rem;color:rgba(180,220,255,0.8);line-height:1.7}
+
+/* ── Footer ── */
+.footer{
+  text-align:center;padding:2rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.72rem;color:rgba(0,245,212,0.4);
+  letter-spacing:3px;
+}
+
+/* ── Fade-in sections ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s,transform 0.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="page">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-ring"></div>
+    <div class="hero-ring hero-ring2"></div>
+
+    <div class="avatar-wrap">
+      <div class="avatar">芷<div class="avatar-scan"></div></div>
+    </div>
+
+    <p class="hero-tag">// Student Profile — CS Dept.</p>
+    <h1 class="hero-name">黃芷婕</h1>
+    <p class="hero-sub">資訊科學系 · 一年級 A 班</p>
+  </div>
+
+  <!-- Status -->
+  <div class="status-bar">
+    <span class="status-dot"><span class="dot"></span>SYSTEM ONLINE</span>
+    <span class="status-dot"><span class="dot blue"></span>PROFILE LOADED</span>
+    <span class="status-dot"><span class="dot"></span>2025 — PRESENT</span>
+  </div>
+
+  <!-- About -->
+  <div class="reveal">
+    <p class="sec-label">ABOUT ME</p>
+    <div class="about-card">
+      <p class="about-text">
+        大家好，我是黃芷婕，目前就讀資訊科學系一年級 A 班。我是一個熱愛大自然與大海的女生，每逢假日最喜歡往山裡或海邊跑，在浪聲與林風裡讓身心徹底充電。未來希望能結合程式技術與對自然的熱情，做出對世界有意義的事。
+      </p>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="reveal" style="transition-delay:0.1s">
+    <p class="sec-label">STATS</p>
+    <div class="grid grid-3">
+      <div class="gcard">
+        <p class="gcard-title">年級</p>
+        <p class="gcard-val big-val">一年級</p>
+      </div>
+      <div class="gcard gcard-accent">
+        <p class="gcard-title blue">最想去</p>
+        <p class="gcard-val big-val" style="font-size:1.1rem;margin-top:6px">挪威峽灣<br>🗺️</p>
+      </div>
+      <div class="gcard">
+        <p class="gcard-title">座右銘</p>
+        <p class="gcard-val" style="font-style:italic;font-size:0.9rem;margin-top:4px">「山海自有答案」</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interests -->
+  <div class="reveal" style="transition-delay:0.15s">
+    <p class="sec-label">INTERESTS</p>
+    <div class="gcard">
+      <div class="tags">
+        <span class="tag c">🌊 大海</span>
+        <span class="tag c">🌿 大自然</span>
+        <span class="tag b">🏕️ 露營</span>
+        <span class="tag b">🥾 登山健行</span>
+        <span class="tag c">🤿 浮潛</span>
+        <span class="tag p">📷 旅遊攝影</span>
+        <span class="tag p">💻 程式設計</span>
+        <span class="tag b">🎵 聽音樂</span>
+        <span class="tag c">🌅 看日落</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills + Timeline -->
+  <div class="reveal" style="transition-delay:0.2s">
+    <div class="grid grid-2">
+      <div>
+        <p class="sec-label">SKILLS</p>
+        <div class="gcard">
+          <div class="skill-row">
+            <div class="skill-head"><span class="skill-name">熱愛探索大自然</span><span class="skill-pct">98%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:98%;animation-delay:0.4s"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-head"><span class="skill-name">適應新環境</span><span class="skill-pct">90%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:90%;animation-delay:0.55s"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-head"><span class="skill-name">程式設計學習中</span><span class="skill-pct">65%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:65%;animation-delay:0.7s"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-head"><span class="skill-name">攝影構圖</span><span class="skill-pct">80%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:80%;animation-delay:0.85s"></div></div>
+          </div>
+          <div class="skill-row" style="margin-bottom:0">
+            <div class="skill-head"><span class="skill-name">找到最美的海灘</span><span class="skill-pct">99%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:99%;animation-delay:1s"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="sec-label">TIMELINE</p>
+        <div class="gcard" style="height:100%">
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <p class="tl-year">2025.09</p>
+              <p class="tl-desc">進入資訊科學系，開啟程式人生的第一章</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <p class="tl-year">ONGOING</p>
+              <p class="tl-desc">學習 Python、演算法，探索科技與自然的交叉點</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <p class="tl-year">FUTURE</p>
+              <p class="tl-desc">踏遍世界的海岸線，用程式記錄每一片大海</p>
+            </div>
+            <div class="tl-item" style="border:none;padding-bottom:0">
+              <div class="tl-dot"></div>
+              <p class="tl-year">DREAM</p>
+              <p class="tl-desc">挪威峽灣，靜候極光</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote -->
+  <div class="reveal" style="transition-delay:0.25s">
+    <div class="quote-card">
+      <p class="quote-text">
+        「海浪不停拍打，才雕刻出最美的礁石——<br>
+        我也想在資科系這片汪洋中，找到屬於自己的形狀。」
+      </p>
+    </div>
+  </div>
+
+  <div class="footer">HUANG ZHI JIE · CS-1A · 2025 · ALL SYSTEMS GO</div>
+</div>
+
+<script>
+// Starfield
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let stars = [];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+function initStars(){
+  stars=[];
+  for(let i=0;i<160;i++){
+    stars.push({
+      x:Math.random()*canvas.width,y:Math.random()*canvas.height,
+      r:Math.random()*1.2+0.2,
+      a:Math.random(),da:Math.random()*0.005+0.001,
+      speed:Math.random()*0.08+0.01
+    });
+  }
+}
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s=>{
+    s.a+=s.da;if(s.a>1||s.a<0)s.da*=-1;
+    s.y+=s.speed;if(s.y>canvas.height)s.y=0;
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(180,230,255,${s.a*0.7})`;ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+resize();initStars();drawStars();
+window.addEventListener('resize',()=>{resize();initStars()});
+
+// Scroll reveal
+const reveals=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.12});
+reveals.forEach(r=>io.observe(r));
+</script>
+</body>
+</html>
